@@ -1,24 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import PrivateRoute from './components/PrivateRoute';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* redirect otomatis dari / ke /login */}
+        <Route path="/" element={<Navigate to="/login" />} />
+        
+        {/* halaman login */}
+        <Route path="/login" element={<Login />} />
+
+        {/* halaman register */}
+        <Route path="/register" element={<Register />} />
+
+        {/* halaman dashboard (hanya bisa diakses setelah login) */}
+        <Route
+          path="/dashboard"
+          element={
+            <PrivateRoute>
+              <Dashboard />
+            </PrivateRoute>
+          }
+        />
+
+        {/* kalau route gak ditemukan */}
+        <Route path="*" element={<h3 className="text-center mt-5">404 Not Found</h3>} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
